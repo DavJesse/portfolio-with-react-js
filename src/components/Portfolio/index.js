@@ -10,6 +10,8 @@ import StockFolio from '../../assets/images/stockfolio.png'
 import DiaWiseImage from '../../assets/images/diawise.png'
 import StudyDash from '../../assets/images/study-dash.png'
 import PortfolioSite from '../../assets/images/portfolio-site.png'
+import EplPredictorImage from '../../assets/images/epl-predictor.jpg'
+import MpesaPosImage from '../../assets/images/mpesa-pos.jpg'
 
 const Portfolio = () => {
   const [letterClass, setLetterClass] = useState('text-animate')
@@ -41,7 +43,7 @@ const Portfolio = () => {
               <img
                 src={port.image}
                 className="portfolio-image"
-                alt={port.image}
+                alt={port.name}
                 onError={(e) => {
                   e.target.onerror = null
                   e.target.src =
@@ -54,10 +56,19 @@ const Portfolio = () => {
                 <div className="roles">
                   <p className="roles-text">Roles:</p>
                   {port.roles.map((role) => {
-                    return <div className="role-pill">{role}</div>
+                    return (
+                      <div className="role-pill" key={role}>
+                        {role}
+                      </div>
+                    )
                   })}
                 </div>
-                <button className="btn" onClick={() => window.open(port.url)}>
+                <button
+                  className="btn"
+                  onClick={() =>
+                    window.open(port.url, '_blank', 'noopener,noreferrer')
+                  }
+                >
                   View
                 </button>
               </div>
@@ -88,6 +99,22 @@ const Portfolio = () => {
 export default Portfolio
 
 const dummyPortfolioData = [
+  {
+    name: 'EPL Match Predictor',
+    description:
+      'Probabilistic Premier League analytics platform with a calibrated 3-model ensemble and EV/Kelly scoreline analytics. #Python #FastAPI #React #TypeScript #XGBoost #SciPy #Docker',
+    image: EplPredictorImage,
+    roles: ['FullStack & ML'],
+    url: 'https://epl-predictor-if6j.onrender.com/',
+  },
+  {
+    name: 'SaaS M-Pesa POS',
+    description:
+      'Multi-tenant M-Pesa POS & branch management platform with isolated Docker stacks and Nginx reverse proxy. #PHP #Laravel #PostgreSQL #Redis #Nginx #Docker',
+    image: MpesaPosImage,
+    roles: ['FullStack & DevOps'],
+    url: 'https://mpesa-pos-gd98.onrender.com/',
+  },
   {
     name: 'TAJJJR Landing Page',
     description:
